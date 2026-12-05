@@ -10,14 +10,15 @@ A full-stack resume builder built with Flask, SQLite, HTML, CSS and JavaScript. 
 ## Setup (Windows PowerShell)
 
 ```powershell
-cd AI_Resume_Builder
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
 ## Configure
-Open `.env` and set:
+
+Create a `.env` file and set:
+
 - `SECRET_KEY` to a long random secret
 - `OPENAI_API_KEY` to your API key
 
