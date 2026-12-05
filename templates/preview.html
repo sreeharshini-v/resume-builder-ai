@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Resume preview{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">FINAL CHECK</span><h1>Resume preview</h1><p>{{ resume.title }}</p></div><div class="actions"><a class="btn secondary" href="{{ url_for('resume.builder',resume_id=resume.id) }}">Edit</a><a class="btn primary" href="{{ url_for('resume.download_pdf',resume_id=resume.id) }}">↓ Download PDF</a></div></div>
+<article class="preview-paper"><header><h1>{{ data.get('personal',{}).get('name','Your Name') }}</h1><h3>{{ data.get('personal',{}).get('jobTitle','') }}</h3><p>{{ data.get('personal',{}).get('email','') }} · {{ data.get('personal',{}).get('phone','') }} · {{ data.get('personal',{}).get('location','') }}</p><p>{{ data.get('personal',{}).get('linkedin','') }}</p></header>
+{% for title,key in [('Professional Summary','summary'),('Work Experience','experience'),('Education','education'),('Skills','skills'),('Projects','projects'),('Certifications','certifications')] %}{% if data.get(key) %}<section><h2>{{ title }}</h2><p class="preserve">{{ data.get(key) }}</p></section>{% endif %}{% endfor %}</article>
+{% endblock %}

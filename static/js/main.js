@@ -1,0 +1,6 @@
+// Shared front-end helpers
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-dismiss]").forEach(el => {
+    el.addEventListener("click", () => el.remove());
+  });
+});

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}AI Resume Builder{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head><body>
+<nav class="nav"><a class="brand" href="/">Resume<span>AI</span></a>
+<div>{% if session.get('user_id') %}<a href="{{ url_for('resume.dashboard') }}">Dashboard</a><a href="{{ url_for('auth.logout') }}">Logout</a>{% else %}<a href="{{ url_for('auth.login') }}">Login</a><a class="nav-cta" href="{{ url_for('auth.register') }}">Get started</a>{% endif %}</div></nav>
+<main class="container">
+{% with messages=get_flashed_messages() %}{% if messages %}<div class="flash">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>AI Resume Builder · Build a resume that represents your real achievements.</footer>
+<script src="{{ url_for('static',filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

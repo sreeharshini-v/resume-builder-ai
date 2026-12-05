@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Resume editor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">RESUME WORKSPACE</span><h1>Resume editor</h1><p>Add your details, then use AI to polish your writing.</p></div><a class="btn secondary" href="{{ url_for('resume.dashboard') }}">← Dashboard</a></div>
+<div class="editor-layout"><form id="resumeForm" class="editor-form">
+<input type="hidden" id="resumeId" value="{{ resume.id if resume else '' }}">
+<label>Resume title</label><input id="title" value="{{ resume.title if resume else 'My Professional Resume' }}" required>
+<section class="form-section"><h2>Personal information</h2><div class="two-col"><div><label>Full name</label><input id="name" placeholder="Your full name"></div><div><label>Professional title</label><input id="jobTitle" placeholder="e.g. Software Developer"></div><div><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div><label>Phone</label><input id="phone" placeholder="+91 00000 00000"></div><div><label>Location</label><input id="location" placeholder="City, Country"></div><div><label>LinkedIn / Portfolio</label><input id="linkedin" placeholder="linkedin.com/in/yourname"></div></div></section>
+<section class="form-section"><h2>Professional summary</h2><textarea id="summary" rows="4" placeholder="Write 2–4 sentences about your experience and strengths."></textarea><button type="button" class="btn ai-button" data-target="summary" data-task="summary">✦ Improve with AI</button></section>
+<section class="form-section"><h2>Work experience</h2><textarea id="experience" rows="6" placeholder="Job title | Company | Dates&#10;Describe your responsibilities and achievements..."></textarea><button type="button" class="btn ai-button" data-target="experience" data-task="experience">✦ Improve with AI</button></section>
+<section class="form-section"><h2>Education</h2><textarea id="education" rows="4" placeholder="Degree | Institution | Year&#10;Relevant coursework or achievements"></textarea></section>
+<section class="form-section"><h2>Skills</h2><textarea id="skills" rows="3" placeholder="Python, JavaScript, Communication, Project Management..."></textarea></section>
+<section class="form-section"><h2>Projects</h2><textarea id="projects" rows="4" placeholder="Project name — what you built and the tools you used."></textarea></section>
+<section class="form-section"><h2>Certifications</h2><textarea id="certifications" rows="3" placeholder="Certification — Issuing organization — Year"></textarea></section>
+<div class="actions"><button type="button" id="saveBtn" class="btn primary">Save resume</button><button type="button" id="previewBtn" class="btn secondary">Save & preview</button></div><p id="status" class="status" aria-live="polite"></p>
+</form><aside class="tips-panel"><div class="tip-icon">✦</div><h3>Resume writing tips</h3><p><b>Be specific.</b> Use clear examples of what you achieved.</p><p><b>Use action verbs.</b> Try built, improved, designed or managed.</p><p><b>Stay truthful.</b> AI can improve wording, but it should never invent experience or skills.</p><div class="tip-note">Your resume is private to your account in this app. Avoid adding sensitive personal information.</div></aside></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='js/builder.js') }}"></script>{% endblock %}
